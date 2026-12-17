@@ -1,0 +1,26 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {};
+	objectVersion = 56;
+	objects = {
+		A10000000000000000000001 /* YouTubeWebApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10000000000000000000011 /* YouTubeWebApp.swift */; };
+		A10000000000000000000012 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A10000000000000000000011 /* YouTubeWebApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeWebApp.swift; sourceTree = "<group>"; };
+		A10000000000000000000020 /* YouTubeWeb.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = YouTubeWeb.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A10000000000000000000030 /* Sources */ = {isa = PBXGroup; children = (A10000000000000000000011 /* YouTubeWebApp.swift */,); path = YouTubeWeb; sourceTree = "<group>"; };
+		A10000000000000000000031 /* Products */ = {isa = PBXGroup; children = (A10000000000000000000020 /* YouTubeWeb.app */,); name = Products; sourceTree = "<group>"; };
+		A10000000000000000000032 /* Root */ = {isa = PBXGroup; children = (A10000000000000000000030 /* Sources */, A10000000000000000000012 /* Info.plist */, A10000000000000000000031 /* Products */,); sourceTree = "<group>"; };
+		A10000000000000000000040 /* YouTubeWeb */ = {isa = PBXNativeTarget; buildConfigurationList = A10000000000000000000050; buildPhases = (A10000000000000000000060, A10000000000000000000061,); buildRules = (); dependencies = (); name = YouTubeWeb; productName = YouTubeWeb; productReference = A10000000000000000000020 /* YouTubeWeb.app */; productType = "com.apple.product-type.application"; };
+		A10000000000000000000041 /* Project */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastUpgradeCheck = 1500; }; buildConfigurationList = A10000000000000000000051; compatibilityVersion = "Xcode 14.0"; developmentRegion = en; hasScannedForEncodings = 0; knownRegions = (en, Base,); mainGroup = A10000000000000000000032 /* Root */; productRefGroup = A10000000000000000000031 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (A10000000000000000000040 /* YouTubeWeb */,); };
+		A10000000000000000000060 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001 /* YouTubeWebApp.swift in Sources */,); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000061 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		A10000000000000000000050 /* Target Configurations */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000070, A10000000000000000000071,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000051 /* Project Configurations */ = {isa = XCConfigurationList; buildConfigurations = (A10000000000000000000072, A10000000000000000000073,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		A10000000000000000000070 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = YouTubeWeb/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.hoanganh.youtubeweb; PRODUCT_NAME = YouTubeWeb; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Debug; };
+		A10000000000000000000071 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGNING_ALLOWED = NO; GENERATE_INFOPLIST_FILE = NO; INFOPLIST_FILE = YouTubeWeb/Info.plist; IPHONEOS_DEPLOYMENT_TARGET = 15.0; PRODUCT_BUNDLE_IDENTIFIER = com.hoanganh.youtubeweb; PRODUCT_NAME = YouTubeWeb; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; TARGETED_DEVICE_FAMILY = "1,2";}; name = Release; };
+		A10000000000000000000072 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Debug; };
+		A10000000000000000000073 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {IPHONEOS_DEPLOYMENT_TARGET = 15.0; SDKROOT = iphoneos; SWIFT_VERSION = 5.0;}; name = Release; };
+	};
+	rootObject = A10000000000000000000041 /* Project */;
+}
