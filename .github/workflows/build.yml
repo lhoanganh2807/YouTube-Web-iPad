@@ -3,37 +3,78 @@ name: Build YouTube Web IPA
 on:
   workflow_dispatch:
   push:
-    branches: [ main, master ]
+    branches: [ main ]
+    paths:
+      - "YouTubeWeb/**"
+      - "YouTubeWeb.xcodeproj/**"
+      - ".github/workflows/build.yml"
+
+permissions:
+  contents: read
+
+# Do not cancel an active build when another commit is pushed.
+concurrency:
+  group: youtube-web-ipa-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
+    name: Build unsigned iOS/iPadOS IPA
     runs-on: macos-14
+    timeout-minutes: 30
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Show build environment
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcodebuild -list -project YouTubeWeb.xcodeproj
+
       - name: Build app
         run: |
+          set -o pipefail
           xcodebuild \
             -project YouTubeWeb.xcodeproj \
             -scheme YouTubeWeb \
             -configuration Release \
             -sdk iphoneos \
-            -derivedDataPath build/DerivedData \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/YouTubeWebDerivedData" \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            clean build 2>&1 | tee "$RUNNER_TEMP/xcodebuild.log"
+
+      - name: Verify app output
+        run: |
+          APP_PATH="$RUNNER_TEMP/YouTubeWebDerivedData/Build/Products/Release-iphoneos/YouTubeWeb.app"
+          test -d "$APP_PATH"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$APP_PATH/Info.plist"
 
       - name: Package unsigned IPA
         run: |
-          mkdir -p build/Payload
-          cp -R build/DerivedData/Build/Products/Release-iphoneos/YouTubeWeb.app build/Payload/
-          cd build
-          /usr/bin/zip -qry YouTube-Web-IPA.ipa Payload
+          APP_PATH="$RUNNER_TEMP/YouTubeWebDerivedData/Build/Products/Release-iphoneos/YouTubeWeb.app"
+          mkdir -p "$RUNNER_TEMP/package/Payload"
+          cp -R "$APP_PATH" "$RUNNER_TEMP/package/Payload/"
+          cd "$RUNNER_TEMP/package"
+          /usr/bin/zip -qry "$GITHUB_WORKSPACE/YouTube-Web-IPA.ipa" Payload
+          test -s "$GITHUB_WORKSPACE/YouTube-Web-IPA.ipa"
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: YouTube-Web-IPA
-          path: build/YouTube-Web-IPA.ipa
+          path: YouTube-Web-IPA.ipa
           if-no-files-found: error
           retention-days: 14
+
+      - name: Save build log if build fails
+        if: failure() && always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: YouTube-Web-Build-Logs
+          path: |
+            ${{ runner.temp }}/xcodebuild.log
+          if-no-files-found: ignore
+          retention-days: 7
